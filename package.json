@@ -1,0 +1,50 @@
+{
+  "name": "kadry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx scripts/dev.ts",
+    "build": "ng build",
+    "test": "tsx --test tests/*.test.ts",
+    "e2e": "playwright test",
+    "migrate": "tsx scripts/migrate.ts",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "@angular/cdk": "21",
+    "@angular/common": "21.2.28",
+    "@angular/compiler": "21.2.28",
+    "@angular/core": "21.2.28",
+    "@angular/forms": "21.2.28",
+    "@angular/platform-browser": "21.2.28",
+    "@angular/router": "21.2.28",
+    "@angular/service-worker": "21.2.28",
+    "@fontsource-variable/manrope": "5",
+    "@lucide/angular": "latest",
+    "pg": "8",
+    "rxjs": "7",
+    "tslib": "2"
+  },
+  "devDependencies": {
+    "@angular/build": "21",
+    "@angular/cli": "21",
+    "@angular/compiler-cli": "21.2.28",
+    "@electric-sql/pglite": "latest",
+    "@playwright/test": "1",
+    "@types/node": "24",
+    "@types/pg": "8",
+    "prettier": "3",
+    "tsx": "4",
+    "typescript": "5.9"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "tar": "8.1.10",
+    "minimatch": "11.0.19",
+    "css-what": "8.1.0",
+    "semver@7": "7.8.6",
+    "glob": "^14.0.6"
+  }
+}

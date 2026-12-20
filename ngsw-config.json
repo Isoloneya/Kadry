@@ -1,0 +1,25 @@
+{
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "shell",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/*.css",
+          "/*.js",
+          "/*.svg",
+          "/*.png",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/media/**"
+        ]
+      }
+    }
+  ],
+  "navigationUrls": [
+    "/**",
+    "!/**/*.*",
+    "!/api/**"
+  ]
+}

@@ -1,0 +1,10 @@
+.env*
+.local
+tests
+docs
+test-results
+playwright-report
+.angular
+dist
+node_modules
+.git
