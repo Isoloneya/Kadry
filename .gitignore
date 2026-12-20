@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+.vercel/
+playwright-report/
+test-results/
+.local/
+*.log
+
+.env*
+!.env.example
