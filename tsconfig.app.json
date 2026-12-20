@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "types": [],
+    "noEmit": false,
+    "outDir": "dist/ts",
+    "experimentalDecorators": true,
+    "paths": {
+      "@kadry/rules": [
+        "./packages/rules/src/index.ts"
+      ]
+    }
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+  "include": [
+    "apps/web/src/**/*.ts"
+  ]
+}

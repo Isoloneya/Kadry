@@ -64,6 +64,14 @@ export async function perform(
   base: string,
 ): Promise<Data> {
   const { action, id } = d;
+  if (
+    id !== undefined &&
+    id !== null &&
+    !(action === "directory" && d.table === "holidays")
+  )
+    requireValue(Number.isSafeInteger(id) && id > 0);
+  if (action === "directory" && d.table === "holidays" && id)
+    requireValue(typeof id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(id));
   const email = typeof d.email === "string" ? d.email.trim().toLowerCase() : "";
   if (action === "login" || action === "reset") {
     requireValue(emailValid(email));
@@ -230,6 +238,10 @@ export async function perform(
       );
       if (action === "invite") {
         requireValue(old?.active && old.id !== me.id);
+        requireValue(
+          me.role === "admin" || old.role === "employee",
+          "FORBIDDEN",
+        );
         return link(q, id, old.email, base);
       }
       if (action === "archive") {
@@ -285,6 +297,18 @@ export async function perform(
         ];
         if (old) {
           requireValue(email === old.email, "FORBIDDEN");
+          if (old.role !== d.role) {
+            await q("delete from private.tokens where employee_id=$1", [id]);
+            if (
+              !(
+                await q(
+                  "select 1 from private.users where employee_id=$1 and password is not null",
+                  [id],
+                )
+              ).length
+            )
+              response = await link(q, id, email, base);
+          }
           if (d.role === "employee")
             requireValue(
               !(
@@ -345,7 +369,9 @@ export async function perform(
         types: await q("select * from leave_types order by id"),
         holidays: await q("select * from holidays order by date"),
         balances: await q("select * from leave_balances"),
-        requests: await q("select * from leave_requests order by id desc"),
+        requests: await q(
+          "select id,employee_id,leave_type_id,starts_on,ends_on,working_days,status,comment,decision,decided_by,decided_at,created_at from leave_requests order by id desc",
+        ),
         calendar: await q("select * from calendar_absences order by starts_on"),
         audit: await q(
           "select * from audit_log where entity='request' order by id",
