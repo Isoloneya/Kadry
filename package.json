@@ -33,13 +33,18 @@
     "@playwright/test": "1",
     "@types/node": "24",
     "@types/pg": "8",
-    "@vercel/node": "latest",
     "prettier": "3",
-    "sharp": "0.34",
     "tsx": "4",
     "typescript": "5.9"
   },
   "engines": {
     "node": "24.x"
+  },
+  "overrides": {
+    "tar": "8.1.10",
+    "minimatch": "11.0.19",
+    "css-what": "8.1.0",
+    "semver@7": "7.8.6",
+    "glob": "^14.0.6"
   }
 }
